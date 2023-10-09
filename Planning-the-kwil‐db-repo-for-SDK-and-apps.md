@@ -246,6 +246,6 @@ Refs:
 - https://eli.thegreenplace.net/2019/simple-go-project-layout-with-modules/
 - https://twitter.com/bradfitz/status/1039512487538970624
 
-The presence of this `pkg` folder (and even `api`, `internal/app`, `scripts`, and `deployments`) gives the repo a bad smell. The `internal/app` thing is particularly tricky with modules and that demonstrates how it scopes logic required for a specific `cmd/thing` in an unexpected place (`cmd/thing/internal` is the obvious location).
+The presence of this `pkg` folder (and even `api`, `internal/app`, `scripts`, and `deployments`) gives the repo a bad smell. The `internal/app` thing is particularly tricky with modules and that demonstrates how it scopes logic required for a specific `cmd/thing` in an unexpected place (`cmd/thing/internal` is the obvious location, we just have to contend with some stuff like the config package, which probably needs to merge with nodecfg).
 
 We know what we're building and who we are, there are no standard layouts, and we can define things ourselves with the current language and toolset in mind.
