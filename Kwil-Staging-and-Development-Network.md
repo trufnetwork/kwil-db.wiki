@@ -11,7 +11,7 @@ This network has just gotten going, and there is not yet continuous deployment o
 - Reproducibility of Production Issues. Combining a live network with the `stress` tool in various configurations (slow and aggressive), we can catch issues that would otherwise slip past our acceptance and integration tests.
 - Quick Feedback Loop. We can catch unexpected breaking changes early. e.g. upgrading existing nodes and re-adding sentry nodes will fail if we unintentionally change consensus-critical code or parameters.
 - Performance Testing.  With a realistic network scenario (multiple geographically distributed datacenters), and typical cloud VMs, we can get a better idea of what utilization patterns are actually feasible and when performance issues and resource limitations appear.
-- Security Hardening.  We might no realize there are even very trivial security issues and DoS vulnerabilities if the services are never exposed to internet traffic until release.
+- Security Hardening.  We might not realize there are even very trivially-exploitable security issues and DoS vulnerabilities if the services are never exposed to internet traffic until release.
 - Building Confidence. Releasing to production shouldn't be a blind leap, and a functional network that has survived many updates should give us assurances that we can release without major issue.
 
 I have used GitHub webhooks to do automatic updating of such service on merge to main/master, but I suspect that we would only apply automatic updating to a small set of sentry nodes. Updating the validator nodes and some of the other nodes are likely to be manual tasks for now as we get a feel for how network upgrades will proceed in practice.
