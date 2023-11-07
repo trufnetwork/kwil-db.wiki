@@ -14,7 +14,7 @@ This network has just gotten going, and there is not yet continuous deployment o
 - Security Hardening.  We might not realize there are even very trivially-exploitable security issues and DoS vulnerabilities if the services are never exposed to internet traffic until release.
 - Building Confidence. Releasing to production shouldn't be a blind leap, and a functional network that has survived many updates should give us assurances that we can release without major issue.
 
-I have used GitHub webhooks to do automatic updating of such service on merge to main/master, but I suspect that we would only apply automatic updating to a small set of sentry nodes. Updating the validator nodes and some of the other nodes are likely to be manual tasks for now as we get a feel for how network upgrades will proceed in practice.
+I have used GitHub webhooks in the past to do automatic updating of such service on merge to `main`/`master`, but I suspect that we would only apply automatic updating to a small set of sentry nodes. Updating the validator nodes and some of the other nodes are likely to be simple but manual tasks for now as we get a feel for how network upgrades will proceed in practice.
 
 ## Joining as a Sentry Node
 
