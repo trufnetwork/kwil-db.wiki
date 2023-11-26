@@ -63,8 +63,8 @@ You only need one of the above nodes listed.
 
 ```json
 {
-  "genesis_time": "2023-10-27T20:15:45.430690728Z",
-  "chain_id": "kwil-dev-0",
+  "genesis_time": "2023-11-26T04:15:45.430690728Z",
+  "chain_id": "kwil-dev-1",
   "initial_height": 1,
   "app_hash": null,
   "consensus_params": {
