@@ -99,7 +99,7 @@ api_key = "abc123"
 Configs would be scoped to each oracle, as so:
 
 Within oracle1:
-```
+```go
 func (oracle1) Start(ctx context.Context, rec OracleReceiver, config map[string]string) error {
 	rpc := config["rpc_url"]
 	// rpc = "google.com"
