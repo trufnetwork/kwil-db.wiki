@@ -16,6 +16,14 @@ This network has just gotten going, and there is not yet continuous deployment o
 
 I have used GitHub webhooks in the past to do automatic updating of such service on merge to `main`/`master`, but I suspect that we would only apply automatic updating to a small set of sentry nodes. Updating the validator nodes and some of the other nodes are likely to be simple but manual tasks for now as we get a feel for how network upgrades will proceed in practice.
 
+## Accessing as an End User
+
+**NOTE:** Gas is enabled on this network presently. You will need to get funds from the faucet at http://155.138.247.43:3000/
+
+Use the network via the HTTP RPC service on port 8080.
+
+We may add a kgw for testing as well, but presently the nodes RPC services are the only way to access the network.
+
 ## Joining as a Sentry Node
 
 Currently there are two nodes listening on their public interfaces, allowing anyone to join the network as a non-validator (sentry node). This setup is how most public blockchain networks operate, and although we are currently focusing on more controlled deployment scenarios it is helpful to:
