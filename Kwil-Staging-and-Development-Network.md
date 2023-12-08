@@ -52,7 +52,7 @@ timeout_commit = "6s"
 
 There are two listening nodes:
 
-`persistent_peers = "89cfd3c08b69080a4390b52772f788942e60edd8@155.138.247.43:26656,a914373b223faab3a3045d249fd2ddc54a449419@65.20.100.97:26656"`
+`persistent_peers = "643af2a0462cea175047c4b8a18817dd9429bb0b@155.138.247.43:26656,a914373b223faab3a3045d249fd2ddc54a449419@65.20.100.97:26656"`
 
 You only need one of the above nodes listed.
 
@@ -63,10 +63,16 @@ You only need one of the above nodes listed.
 
 ```json
 {
-  "genesis_time": "2023-11-26T04:15:45.430690728Z",
-  "chain_id": "kwil-dev-1",
+  "genesis_time": "2023-12-07T23:44:12.602687229Z",
+  "chain_id": "kwil-chain-4",
   "initial_height": 1,
   "app_hash": null,
+  "alloc": {
+    "307045762e0d74bd8e7196151b950df73d4feea4": 123456789000000000000000000000,
+    "4ac6d06721e51ca5ded3470893aec1d9f48fc834": 987654321,
+    "997ccd99f95ae68327609938b62201caad61227bb3c5e04e0bedf529d5e306c9": 10000000000000000000000,
+    "dc18f4993e93b50486e3e54e27d91d57cee1da07": 123456789000000000000
+  },
   "consensus_params": {
     "block": {
       "max_bytes": 6291456,
@@ -87,11 +93,11 @@ You only need one of the above nodes listed.
       "join_expiry": 14400
     },
     "without_nonces": false,
-    "without_gas_costs": true
+    "without_gas_costs": false
   },
   "validators": [
     {
-      "pub_key": "bbb1aae66a5c7f6272f7c4af8fe374301f206adcc158f03fc41d3608b57466f4",
+      "pub_key": "997ccd99f95ae68327609938b62201caad61227bb3c5e04e0bedf529d5e306c9",
       "power": 1,
       "name": "validator-0"
     }
