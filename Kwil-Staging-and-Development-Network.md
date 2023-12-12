@@ -32,15 +32,26 @@ Currently there are two nodes listening on their public interfaces, allowing any
 - allow developers to join and sync freely for testing
 - allow the nodes to face potential abuses that they are likely to experience in production, which includes low level DoS issues to more Kwil- or Tendermint-specific attacks
 
-To join the network, it is necessary to edit your `config.toml` and `abci/genesis.json` files.
+To join the network, it is necessary to edit your `config.toml` and `genesis.json` files.
 
 ### `config.toml`
+
+
+#### `seeds`
+
+We now use the `seeds` setting to connect instead of the `persistent_peers` to connect.  Edit your config and remove `persistent_peers` and add:
+
+`seeds = "8befc066639909cf214d1d8ac6ca4995731e762e@155.138.247.43:16656"`
+
+For reference you are likely to see connections with the following nodes:
+- `643af2a0462cea175047c4b8a18817dd9429bb0b@155.138.247.43:26656`
+- `a914373b223faab3a3045d249fd2ddc54a449419@65.20.100.97:26656`
+
+#### Timeouts
 
 This is probably only important config if the joining node wishes to be a validator, but here are the timeouts used on the validator nodes:
 
 ```toml
-#### Timeouts
-
 [chain.consensus]
 
 # How long we wait for a proposal block before prevoting nil
@@ -57,17 +68,6 @@ timeout_precommit = "2s"
 # though we already have +2/3).
 timeout_commit = "6s"
 ```
-
-#### `seeds`
-
-We now use the `seeds` setting to connect instead of the `persistent_peers` to connect.  Edit your config and remove `persistent_peers` and add:
-
-`seeds = "8befc066639909cf214d1d8ac6ca4995731e762e@155.138.247.43:16656"`
-
-For reference you are likely to see connections with the following nodes:
-- `643af2a0462cea175047c4b8a18817dd9429bb0b@155.138.247.43:26656`
-- `a914373b223faab3a3045d249fd2ddc54a449419@65.20.100.97:26656`
-
 
 ### `genesis.json`
 
