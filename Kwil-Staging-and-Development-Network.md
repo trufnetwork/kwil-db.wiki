@@ -71,8 +71,7 @@ timeout_commit = "6s"
 
 ### `genesis.json`
 
-<details>
-  <summary>genesis.json</summary>
+Use _exactly_ this in your genesis.json:
 
 ```json
 {
@@ -117,4 +116,3 @@ timeout_commit = "6s"
   ]
 }
 ```
-</details>
