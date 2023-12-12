@@ -32,7 +32,7 @@ Currently there are two nodes listening on their public interfaces, allowing any
 - allow developers to join and sync freely for testing
 - allow the nodes to face potential abuses that they are likely to experience in production, which includes low level DoS issues to more Kwil- or Tendermint-specific attacks
 
-To join the network, it is necessary to edit your `config.toml` and `abci/config/genesis.json` files.
+To join the network, it is necessary to edit your `config.toml` and `abci/genesis.json` files.
 
 ### `config.toml`
 
