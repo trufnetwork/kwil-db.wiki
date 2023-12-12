@@ -4,6 +4,8 @@ This page describes our production-like test environment, which is meant to be a
 - a mix of validators and sentry nodes
 - actual utilization (both continuously at some relatively tame pace, and under higher load from interactive developer testing)
 
+OK, just show me how to [connect as a peer node](#joining-as-a-sentry-node) or [use the end-user RPC service](#accessing-as-an-end-user).
+
 ## Motivation
 
 This network has just gotten going, and there is not yet continuous deployment or automatic updating with every change that passes CI, however even manually deploying new revisions of `kwild` (or `kgw`) has benefits:
@@ -56,13 +58,16 @@ timeout_precommit = "2s"
 timeout_commit = "6s"
 ```
 
-#### `persistent_peers`
+#### `seeds`
 
-There are two listening nodes:
+We now use the `seeds` setting to connect instead of the `persistent_peers` to connect.  Edit your config and remove `persistent_peers` and add:
 
-`persistent_peers = "643af2a0462cea175047c4b8a18817dd9429bb0b@155.138.247.43:26656,a914373b223faab3a3045d249fd2ddc54a449419@65.20.100.97:26656"`
+`seeds = "8befc066639909cf214d1d8ac6ca4995731e762e@155.138.247.43:16656"`
 
-You only need one of the above nodes listed.
+For reference you are likely to see connections with the following nodes:
+- `643af2a0462cea175047c4b8a18817dd9429bb0b@155.138.247.43:26656`
+- `a914373b223faab3a3045d249fd2ddc54a449419@65.20.100.97:26656`
+
 
 ### `genesis.json`
 
