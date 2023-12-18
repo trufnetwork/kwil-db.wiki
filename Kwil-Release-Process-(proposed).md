@@ -119,7 +119,7 @@ go: github.com/kwilteam/kwil-db/cmd/kwild@v0.6.2 (in github.com/kwilteam/kwil-db
 	it to be interpreted differently than if it were the main module.
 ```
 
-If a project `require`s another module for importable packages, any `replace` in that other module's `go.mod` is not applied. That is, if module `A` requires module `B`, any `replace` directives in the `go.mod` for module `B` are ignored when building module `A`. For instance, if we require some third party module that has `replace` directives, they are not applied. Conversely, if another project tries to use our `core` or `parse` modules, the `replace` directives in them will no be applied.
+If a project `require`s another module for importable packages, any `replace` in that other module's `go.mod` is not applied. That is, if module `A` requires module `B`, any `replace` directives in the `go.mod` for module `B` are ignored when building module `A`. For instance, if we require some third party module that has `replace` directives, they are not applied. Conversely, if another project tries to use our `core` or `parse` modules, the `replace` directives in them will not be applied.
 
 From the Go module documents:
 
