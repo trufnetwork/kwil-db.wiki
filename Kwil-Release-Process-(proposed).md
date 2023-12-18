@@ -45,7 +45,7 @@ Milestones we should consider prior to a major release:
 - At least one **release candidate** (RC), often already on a release _branch_. Although we can plan on more than one, the "candidate" terminology conveys that it may be the stable production release, meaning planned changes are completed and there are no known release-blocking bugs.
 - **Final** release.
 
-A formal slush or freeze status is not really required, but we should be thinking in these terms, as they characterize the subsequent beta and RC releases. That is, if we tag a beta, we're not going to add to the list of features. If we tag an RC, we are only planning to fix bugs or make extremely minor functional changes.
+A formal slush or freeze status is not really required, but we should be thinking in these terms, as they characterize the subsequent beta and RC releases. That is, if we tag a beta, we're not going to add to the list of features although some may still be incomplete. If we tag an RC, we are only planning to fix bugs or make extremely minor functional changes.
 
 It is a good idea to communicate with stakeholders at various points in the process, particularly before and after the first beta. Communicate our anticipated timeline, what features are included, and any notable or breaking changes. Request feedback.
 
