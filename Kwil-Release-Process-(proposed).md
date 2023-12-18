@@ -153,4 +153,4 @@ Before beginning the process, it is wise to review each module's `go.mod` file t
 
 ### Note about `go.work`
 
-In a perfect world, the `go.mod` files would not need `replace` directives with the invent of workspace mode (`GOWORK` and the `go.work` file).  However, numerous official and unofficial tools and `go` subcommands still do not have first-class support for module mode. Until that happens, we are stuck with `replace` directives in `go.mod`, which is checked into source control.
+In a perfect world, the `go.mod` files would not need `replace` directives with the invent of workspace mode (`GOWORK` and the `go.work` file).  However, numerous official and unofficial tools and `go` subcommands still do not have first-class support for workspace mode. Until that happens, we are stuck with `replace` directives in `go.mod`, which is checked into source control.
