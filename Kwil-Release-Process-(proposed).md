@@ -140,7 +140,7 @@ This process would begin by updating the "leaf" modules that do not `require` an
 In the above dependency graph, the leaf modules are: `core`, `sql-grammar-go`, `action-grammar-go`, and `kwil-extensions`, so the process would be as follows:
 
 1. Tag the `core` _sub_-module of the `kwil-db` repository. The format for a submodule tag is `<submodule path>/v<semver>`, such as `core/v0.2.3`.
-2. Tag the `sql-grammar-go`, `action-grammar-go`, and `kwil-extensions` main modules. Since these are main modules defined at the root of a repository, the tags are plain semver like `v1.2.3`.
+2. Tag the `sql-grammar-go`, `action-grammar-go`, and `kwil-extensions` main modules. Since these are main modules defined at the root of a repository, the tags are plain semver like `v1.2.3`.  We can also skip this step for these repos and use pseudo-versions in the dependent modules.
 3. Update the `require` directives in the `go.mod` file of the `parse` submodule.
 4. Tag the `parse` submodule in the `kwil-db` repo.
 5. Update the `require` directives in the `kuneiform` module.
