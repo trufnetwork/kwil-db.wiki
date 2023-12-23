@@ -31,6 +31,5 @@ Other nodes will reject blocks that have `ValidatorVoteBodies` txs from anyone o
 
 ## Potential Issues
 
-* Validators that are running catch-up will unnecessarily broadcast a lot of events.  **This is a high priority to fix**.  This has been marked with a TODO in `internal/txapp/router.go/(*TxApp).Commit()`.
 - Validators can spam `ValidatorVoteBodies` and `ValidatorVodeIDs` with no consequences.  Perhaps this can be mitigated by charging a gas cost for added votes, and refunding the gas cost once the resolution passes.
 - Validator have no _real_ incentive for getting votes in.  For all intents and purposes, it is optional for a validator to do, and therefore a validator, acting purely out of self interest, would have no reason to spend the time, effort, and money to connect to other chains.  Adding in some ability for programmable block rewards for validators who take part in the vote process seems like a great way to solve for this.  I would consider this low priority, since anyone running a node right now has an interest in doing it well.
