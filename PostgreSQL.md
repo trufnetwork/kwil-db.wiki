@@ -65,6 +65,6 @@ This is primarily for quick manual testing, as it uses `kwild`'s `--autogen` swi
 
 This one listens on the host port 5439 to avoid conflict with a system install or one of the above containers listening on 5432.  Note that from within the `kwil-act-testnet` network created by this Compose file, the connection is on the normal port 5432.
 
-## Integration Test Service
+### Integration Test Service
 
 `test/integration/docker-compose.yml` is updated with several new `pgX` containers used by the separate `kwild` node containers.  These listen on ports 5433 to 5438.  Their definitions are otherwise the same as the one used by the acceptance tests.
