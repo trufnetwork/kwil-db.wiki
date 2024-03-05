@@ -75,15 +75,15 @@ Use _exactly_ this in your genesis.json:
 
 ```json
 {
-  "genesis_time": "2024-01-02T03:44:12.602687229Z",
-  "chain_id": "kwil-chain-5",
+  "genesis_time": "2024-03-04T03:44:12.602687229Z",
+  "chain_id": "kwil-chain-8",
   "initial_height": 1,
   "app_hash": null,
   "alloc": {
     "307045762e0d74bd8e7196151b950df73d4feea4": 123456789000000000000000000000,
     "4ac6d06721e51ca5ded3470893aec1d9f48fc834": 987654321,
     "997ccd99f95ae68327609938b62201caad61227bb3c5e04e0bedf529d5e306c9": 10000000000000000000000,
-    "dc18f4993e93b50486e3e54e27d91d57cee1da07": 123456789000000000000
+    "dc18f4993e93b50486e3e54e27d91d57cee1da07": 123456789000000000000000
   },
   "consensus_params": {
     "block": {
