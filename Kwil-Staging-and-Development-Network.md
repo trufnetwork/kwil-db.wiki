@@ -41,11 +41,11 @@ To join the network, it is necessary to edit your `config.toml` and `genesis.jso
 
 We now use the `seeds` setting to connect instead of the `persistent_peers` to connect.  Edit your config and remove `persistent_peers` and add:
 
-`seeds = "8befc066639909cf214d1d8ac6ca4995731e762e@155.138.247.43:16656"`
+`seeds = "03717d5317c76941f2b05738343fdddc3f932141@3.80.52.120:16656"`
 
 For reference you are likely to see connections with the following nodes:
-- `643af2a0462cea175047c4b8a18817dd9429bb0b@155.138.247.43:26656`
-- `a914373b223faab3a3045d249fd2ddc54a449419@65.20.100.97:26656`
+- `643af2a0462cea175047c4b8a18817dd9429bb0b@3.80.52.120:26656`
+- `a914373b223faab3a3045d249fd2ddc54a449419@3.72.232.3:26656`
 
 #### Timeouts
 
