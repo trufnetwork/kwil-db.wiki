@@ -75,8 +75,8 @@ Use _exactly_ this in your genesis.json:
 
 ```json
 {
-  "genesis_time": "2024-03-04T03:44:12.602687229Z",
-  "chain_id": "kwil-chain-8",
+  "genesis_time": "2024-03-11T03:44:12.602687229Z",
+  "chain_id": "kwil-chain-9",
   "initial_height": 1,
   "app_hash": null,
   "alloc": {
