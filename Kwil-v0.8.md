@@ -29,7 +29,7 @@
 * Network sync via snapshots
 ## Minor Priorities
 
-* System-Wide Strong Typing
+- System-Wide Strong Typing
 - Network recovery tools (`kwil-admin`)
 - gRPC -> JSON RPC (potentially major?)
 - DB access optimizations, particularly around voting
