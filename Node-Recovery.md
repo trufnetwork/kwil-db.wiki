@@ -123,7 +123,7 @@ Try `jq '{hash: .result.block_id.hash, app_hash: .result.block.header.app_hash}'
 To view a formatted and colorized summary of block number 5, use [jq](https://jqlang.github.io/jq/) and `less`:
 
 ```
-curl --insecure http://localhost:26657/block?height=5 | jq -C | less -R
+curl --insecure 'http://localhost:26657/block?height=5' | jq -C | less -R
 ```
 
 To list all of the transactions in block number 43241:
