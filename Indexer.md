@@ -61,7 +61,7 @@ The indexer should support the following configurations:
 - `cometbft-endpoint`: a cometbft endpoint.
 - `listen-address`: the address on which the REST API will listen.
 - `poll-frequency`: the frequency (in seconds) that the indexer should poll the node for changes. Default should be 5.
-- `max_block_pagination`: the maximum number of records that can be included in a page from the `/block` endpoint. Default should be 30.
-- `max_tx_pagination`: the maximum number of records that can be included in a page from the `/tx` endpoint. Default should be 30.
+- `max-block-pagination`: the maximum number of records that can be included in a page from the `/block` endpoint. Default should be 30.
+- `max-tx-pagination`: the maximum number of records that can be included in a page from the `/tx` endpoint. Default should be 30.
 
 The implementer may add additional configuration as they see fit.
