@@ -67,3 +67,55 @@ To make snapshots deterministic at a given block height across all the nodes fol
 This ensures that the snapshots taken at a given block height are consistent and deterministic across all the nodes. 
 
 ## StateSync
+
+New nodes joining the network can now sync rapidly using the StateSync process, but the block history will be truncated to the block at the snapshot height.
+
+If a new node wants to join using StateSync rather than BlockSync, can do so with the below configuration. 
+
+```yaml
+#######################################################
+###         State Sync Configuration Options        ###
+#######################################################
+[chain.statesync]
+# State sync rapidly bootstraps a new node by discovering, fetching, and restoring a state machine
+# snapshot from peers instead of fetching and replaying historical blocks. Requires some peers in
+# the network to take and serve state machine snapshots. State sync is not attempted if the node
+# has any local state (LastBlockHeight > 0). The node will have a truncated block history,
+# starting from the height of the snapshot.
+enable = true
+
+# Trusted snapshot providers (comma-separated chain RPC servers) are the source-of-truth for the snapshot integrity.
+# Snapshots are accepted for statesync only after verifying it with these trusted snapshot providers.
+# These are also used for light client verification of the synced state machine and
+# retrieval of state data for node bootstrapping.
+# Light client verification needs a trusted height and corresponding block hash obtained from a
+# trusted source, and a period during which validators can be trusted.
+rpc_servers = "http://localhost:26657,http://localhost:26658"
+trust_height = 12
+trust_hash = "782BA2706B335DAECCE2289118E4BB09A1F11C260EA315DBB911F1DB4BBA6B2B"
+trust_period = "36000s"
+
+# Time to spend discovering snapshots before initiating a restore.
+discovery_time = "15s"
+
+# The timeout duration before re-requesting a chunk, possibly from a different
+# peer (default: 1 minute).
+chunk_request_timeout = "10s"
+```
+
+Trusted snapshot providers can be any full nodes that you can trust with snapshots enabled and can provide block state information upon request. At least, 2 trusted snapshots are to be provided for the statesync to work. 
+
+### Node Join Through StateSync
+
+* Node first verifies the `trust_hash` at the height by querying the trusted `rpc_servers`.
+
+* Node starts the snapshot discovery process by broadcasting the snapshot requests to all its peers.
+
+* Peers can respond to these snapshot discovery requests with the list of snapshots metadata that they have.
+
+* Node selects one of the discovered snapshot and validates it's integrity with the trusted snapshot providers and can only proceed forward with a snapshot that is considered valid by the snapshot providers. 
+
+* Once the snapshot metadata is verified, node starts requesting for the snapshot chunks from all it's peers
+
+* Once all the chunks are received, the node can restore the KwilDB state by streaming the snapshot chunks to the `psql`.
+
