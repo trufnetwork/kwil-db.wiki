@@ -105,8 +105,8 @@ chunk_request_timeout = "10s"
 
 Trusted snapshot providers can be any full nodes that you can trust with snapshots enabled and can provide block state information upon request. At least, 2 trusted snapshots are to be provided for the statesync to work. 
 
+### Trusted Hash & Height
 Trust hash and trust height can be acquired through publicly exposed RPC’s or a block explorer which you trust. 
-
 
 If one of the trusted rpc servers address is `localhost:26657`, you can retrieve the block hash by querying the status endpoint either on browser or through curl
 
