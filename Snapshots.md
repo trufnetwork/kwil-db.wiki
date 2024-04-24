@@ -105,6 +105,25 @@ chunk_request_timeout = "10s"
 
 Trusted snapshot providers can be any full nodes that you can trust with snapshots enabled and can provide block state information upon request. At least, 2 trusted snapshots are to be provided for the statesync to work. 
 
+Trust hash and trust height can be acquired through publicly exposed RPC’s or a block explorer which you trust. 
+
+
+If one of the trusted rpc servers address is `localhost:26657`, you can retrieve the block hash by querying the status endpoint either on browser or through curl
+
+#### Terminal
+```bash
+curl -s http://localhost:26657/status | jq "{height: .result.sync_info.latest_block_height, hash: .result.sync_info.latest_block_hash}"
+{
+  "height": "1180",
+  "hash": "D42624533A74D380CD0ECC0735E355751A6560FFD34023F10B082DB19A81DEE5"
+}
+```
+#### Browser
+http://localhost:26657/status
+
+![Screenshot 2024-04-24 at 11 06 37 AM](https://github.com/kwilteam/kwil-db/assets/45089429/8a477c8d-0131-4c3c-bbfd-cb5fd962bd3b)
+
+
 ### Node Join Through StateSync
 
 * Node first verifies the `trust_hash` at the height by querying the trusted `rpc_servers`.
