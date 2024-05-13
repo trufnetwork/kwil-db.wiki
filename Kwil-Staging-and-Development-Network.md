@@ -6,6 +6,10 @@ This page describes our production-like test environment, which is meant to be a
 
 OK, just show me how to [connect as a peer node](#joining-as-a-sentry-node) or [use the end-user RPC service](#accessing-as-an-end-user).
 
+## Deployed Version
+
+`v0.8-pre` @ [2b56177bbc5a64afa5fa6cc290e34370883606af](https://github.com/kwilteam/kwil-db/commit/2b56177bbc5a64afa5fa6cc290e34370883606af)
+
 ## Motivation
 
 This network has just gotten going, and there is not yet continuous deployment or automatic updating with every change that passes CI, however even manually deploying new revisions of `kwild` (or `kgw`) has benefits:
@@ -35,7 +39,6 @@ Currently there are two nodes listening on their public interfaces, allowing any
 To join the network, it is necessary to edit your `config.toml` and `genesis.json` files.
 
 ### `config.toml`
-
 
 #### `seeds`
 
@@ -75,15 +78,15 @@ Use _exactly_ this in your genesis.json:
 
 ```json
 {
-  "genesis_time": "2024-03-11T03:44:12.602687229Z",
-  "chain_id": "kwil-chain-9",
+  "genesis_time": "2024-05-12T03:44:12.602687229Z",
+  "chain_id": "kwil-chain-10",
   "initial_height": 1,
   "app_hash": null,
   "alloc": {
-    "307045762e0d74bd8e7196151b950df73d4feea4": 123456789000000000000000000000,
-    "4ac6d06721e51ca5ded3470893aec1d9f48fc834": 987654321,
-    "997ccd99f95ae68327609938b62201caad61227bb3c5e04e0bedf529d5e306c9": 10000000000000000000000,
-    "dc18f4993e93b50486e3e54e27d91d57cee1da07": 123456789000000000000000
+    "307045762e0d74bd8e7196151b950df73d4feea4": 1234567890000000000000000000000,
+    "4ac6d06721e51ca5ded3470893aec1d9f48fc834": 9876543210,
+    "997ccd99f95ae68327609938b62201caad61227bb3c5e04e0bedf529d5e306c9": 100000000000000000000000,
+    "dc18f4993e93b50486e3e54e27d91d57cee1da07": 1234567890000000000000000
   },
   "consensus_params": {
     "block": {
