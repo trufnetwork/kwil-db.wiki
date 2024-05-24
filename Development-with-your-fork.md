@@ -21,6 +21,7 @@ It is encouraged for all contributors to submit pull requests (PRs) from their o
 
     ```sh
     git remote add jchappelow git@github.com:jchappelow/kwil-db
+    git fetch jchappelow
     ```
 
   You will now have two remotes:
