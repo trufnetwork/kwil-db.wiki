@@ -27,7 +27,7 @@ It is encouraged for all contributors to submit pull requests (PRs) from their o
   You will now have two remotes:
 
     ```sh
-    $  git remote -v
+    $ git remote -v
     jchappelow	git@github.com:jchappelow/kwil-db (fetch)
     jchappelow	git@github.com:jchappelow/kwil-db (push)
     origin	https://github.com/kwilteam/kwil-db.git (fetch)
@@ -67,7 +67,7 @@ It is encouraged for all contributors to submit pull requests (PRs) from their o
   Push the branch to **your** remote:
 
     ```sh
-    $  git push -u jchappelow my-fix
+    $ git push -u jchappelow my-fix
     Total 0 (delta 0), reused 0 (delta 0), pack-reused 0
     remote: 
     remote: Create a pull request for 'my-fix' on GitHub by visiting:
