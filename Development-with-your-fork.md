@@ -23,7 +23,7 @@ It is encouraged for all contributors to submit pull requests (PRs) from their o
     git remote add jchappelow git@github.com:jchappelow/kwil-db
     ```
 
-You will now have two remotes:
+  You will now have two remotes:
 
     ```sh
     $  git remote -v
@@ -33,7 +33,7 @@ You will now have two remotes:
     origin	https://github.com/kwilteam/kwil-db.git (push)
     ```
 
-The `main` branch should be tracking the official repository's branch:
+  The `main` branch should be tracking the official repository's branch:
 
     ```
     $ git checkout main
@@ -55,7 +55,7 @@ The `main` branch should be tracking the official repository's branch:
     $ git checkout -b my-fix
     ```
 
-Make some changes, add some files (use `git add -u` for change and `git add path/to/files` for new files).
+  Make some changes, add some files (use `git add -u` for change and `git add path/to/files` for new files).
 
     ```sh
     $ git add -u # stage changed files
@@ -63,7 +63,7 @@ Make some changes, add some files (use `git add -u` for change and `git add path
     $ git commit -m "docs: making some docs changes yall"
     ```
 
-Push the branc to **your** remote:
+  Push the branch to **your** remote:
 
     ```sh
     $  git push -u jchappelow my-fix
