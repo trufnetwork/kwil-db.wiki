@@ -8,7 +8,7 @@ OK, just show me how to [connect as a peer node](#joining-as-a-sentry-node) or [
 
 ## Deployed Version
 
-`v0.8-pre` @ [2b56177bbc5a64afa5fa6cc290e34370883606af](https://github.com/kwilteam/kwil-db/commit/2b56177bbc5a64afa5fa6cc290e34370883606af)
+`v0.8-pre` @ [18b6e781a7fdaa7db5b0dbb1337fbab5834d07b0](https://github.com/kwilteam/kwil-db/commit/18b6e781a7fdaa7db5b0dbb1337fbab5834d07b0)
 
 ## Motivation
 
@@ -78,8 +78,8 @@ Use _exactly_ this in your genesis.json:
 
 ```json
 {
-  "genesis_time": "2024-05-12T03:44:12.602687229Z",
-  "chain_id": "kwil-chain-10",
+  "genesis_time": "2024-06-02T03:44:12.602687229Z",
+  "chain_id": "kwil-chain-11",
   "initial_height": 1,
   "app_hash": null,
   "alloc": {
