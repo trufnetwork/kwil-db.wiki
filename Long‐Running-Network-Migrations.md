@@ -14,7 +14,7 @@ The old network should allow insert/update/delete as normal. The changeset for e
 | DELETE | The record will be forcefully deleted on the new network, regardless of content.                                                       | Similar to update, if the record matches the pre-change value in the changeset, it will be deleted. Otherwise, no change will be applied.                                                                                                                                                                                                   |
 ## Account Store
 
-All spends from the old network should be replicated to the new network. If a spend from the old network causes a users balance to go below 0, it should simply set it to 0. On the new network, any nonce that is properly incremented should be accepted as the new nonce. Old nonces should be ignored, and the spend should still be applied.
+All spends from the old network should be replicated to the new network. If a spend from the old network causes a users balance to go below 0, it should simply set it to 0. On the new network, any nonce that is properly incremented should be accepted as the new nonce. Old nonces (that are too low) replicated from the old network should be ignored, and the spend should still be applied.
 
 NOTE: this implies that network upgrades should either involve a chain ID change, or their should be a network version included in each signature, to protect against replaying transactions from the new network on the old network.
 
