@@ -14,7 +14,7 @@ Kwil v0.8 included network migrations, which allowed for network operators to mo
 
 ## Auto-Deployments
 
-While our goal should be to have Firebird working for v0.8, we need it to be ready for users to use with v0.9. We have already discussed the requirements for this [here](<https://docs.google.com/document/d/1OHfv8S0BIJHl0nF3eriNXtfo89ZovxLeOqY6caAwv7E>).
+We need Firebird to be ready for users to use with v0.9. We have already discussed the requirements for this [here](<https://docs.google.com/document/d/1OHfv8S0BIJHl0nF3eriNXtfo89ZovxLeOqY6caAwv7E>).
 
 # Minor Priorities
 
