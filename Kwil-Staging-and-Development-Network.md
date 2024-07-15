@@ -8,7 +8,7 @@ OK, just show me how to [connect as a peer node](#joining-as-a-sentry-node) or [
 
 ## Deployed Version
 
-`v0.8-pre` @ [18b6e781a7fdaa7db5b0dbb1337fbab5834d07b0](https://github.com/kwilteam/kwil-db/commit/18b6e781a7fdaa7db5b0dbb1337fbab5834d07b0)
+[`v0.8.4`](https://github.com/kwilteam/kwil-db/releases/tag/v0.8.4)
 
 ## Motivation
 
@@ -26,9 +26,9 @@ I have used GitHub webhooks in the past to do automatic updating of such service
 
 **NOTE:** Gas is enabled on this network presently. You will need to get funds from the faucet at http://3.80.52.120:3000/  You may then transfer funds between accounts with the `kwil-cli account transfer` command.  See the `account balance` command as well.
 
-Use the network via the HTTP RPC service on port 8080.
+Use the network via the JSON-RPC service on port 8484.
 
-We may add a kgw for testing as well, but presently the nodes RPC services are the only way to access the network.
+We have added a KGW instance, but the nodes' RPC services are currently accessible directly. KGW is accessible at... (TODO)
 
 ## Joining as a Sentry Node
 
@@ -44,10 +44,10 @@ To join the network, it is necessary to edit your `config.toml` and `genesis.jso
 
 We now use the `seeds` setting to connect instead of the `persistent_peers` to connect.  Edit your config and remove `persistent_peers` and add:
 
-`seeds = "03717d5317c76941f2b05738343fdddc3f932141@3.80.52.120:16656"`
+`seeds = "03717d5317c76941f2b05738343fdddc3f932141@23.20.126.14:16656"`
 
 For reference you are likely to see connections with the following nodes:
-- `643af2a0462cea175047c4b8a18817dd9429bb0b@3.80.52.120:26656`
+- `643af2a0462cea175047c4b8a18817dd9429bb0b@23.20.126.14:26656`
 - `a914373b223faab3a3045d249fd2ddc54a449419@3.72.232.3:26656`
 
 #### Timeouts
@@ -78,8 +78,8 @@ Use _exactly_ this in your genesis.json:
 
 ```json
 {
-  "genesis_time": "2024-06-02T03:44:12.602687229Z",
-  "chain_id": "kwil-chain-11",
+  "genesis_time": "2024-07-15T03:44:12.602687229Z",
+  "chain_id": "kwil-chain-13",
   "initial_height": 1,
   "app_hash": null,
   "alloc": {
