@@ -28,7 +28,7 @@ I have used GitHub webhooks in the past to do automatic updating of such service
 
 Use the network via the JSON-RPC service on port 8484.
 
-We have added a KGW instance, but the nodes' RPC services are currently accessible directly. KGW is accessible for testing at 23.20.126.14:8090.
+We have added a KGW instance, but the nodes' RPC services are currently accessible directly. KGW is accessible for testing at https://kgw-dev.kwil.com/.
 
 ## Joining as a Sentry Node
 
