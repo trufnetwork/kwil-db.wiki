@@ -24,11 +24,11 @@ I have used GitHub webhooks in the past to do automatic updating of such service
 
 ## Accessing as an End User
 
-**NOTE:** Gas is enabled on this network presently. You will need to get funds from the faucet at http://3.80.52.120:3000/  You may then transfer funds between accounts with the `kwil-cli account transfer` command.  See the `account balance` command as well.
+**NOTE:** Gas is enabled on this network presently. You will need to get funds from the faucet at http://23.20.126.14:3000/  You may then transfer funds between accounts with the `kwil-cli account transfer` command.  See the `account balance` command as well.
 
 Use the network via the JSON-RPC service on port 8484.
 
-We have added a KGW instance, but the nodes' RPC services are currently accessible directly. KGW is accessible at... (TODO)
+We have added a KGW instance, but the nodes' RPC services are currently accessible directly. KGW is accessible for testing at 23.20.126.14:8090.
 
 ## Joining as a Sentry Node
 
