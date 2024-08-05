@@ -1,5 +1,7 @@
 WARNING: This is a work in progress. Is currently just notes for a more formal document. Use with care.
-Also note that this is uses the simplified setup procedure where the CA issues all client keys as described on the [OpenVPN wiki](https://community.openvpn.net/openvpn/wiki/EasyRSA3-OpenVPN-Howto#PKIprocedure:ProducingyourcompletePKIontheCAmachine). To instead have the clients issue certificate requests, use a [separate CA system](https://community.openvpn.net/openvpn/wiki/EasyRSA3-OpenVPN-Howto#PKIprocedure:usingaseparateCAsystem). 
+Also note that this is uses the simplified setup procedure where the CA issues all client keys as described on the [OpenVPN wiki](https://community.openvpn.net/openvpn/wiki/EasyRSA3-OpenVPN-Howto#PKIprocedure:ProducingyourcompletePKIontheCAmachine). To instead have the clients issue certificate requests, use a [separate CA system](https://community.openvpn.net/openvpn/wiki/EasyRSA3-OpenVPN-Howto#PKIprocedure:usingaseparateCAsystem).
+
+In this setup, there will be one server that hosts the VPN.  All clients will connect to that server to join the VPN.  Upon connect, each client will have a new network interface (e.g. `tun0`) with an IP address assigned from the VPN subnet. In this example, the subnet is 10.9.0.0/23.
 
 ## Install packages
 
