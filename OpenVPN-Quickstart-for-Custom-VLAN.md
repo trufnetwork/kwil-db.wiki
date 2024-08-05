@@ -130,7 +130,7 @@ key kwilsrv.key
 cert kwilsrv.crt
 ca ca.crt
 dh dh.pem
-tls-auth tls.auth 0
+# tls-auth tls.auth 0
 #remote-cert-eku "TLS Web Client Authentication"
 data-ciphers-fallback AES-256-CBC
 dev tun
@@ -211,3 +211,10 @@ verb 3
 ```
 
 Prepare each client and distribute to each client machine.
+
+Start the server, as root:
+
+```
+openvpn --config server.conf
+```
+
