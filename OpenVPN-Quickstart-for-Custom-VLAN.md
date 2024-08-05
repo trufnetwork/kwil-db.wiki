@@ -64,17 +64,6 @@ The output should be as follows:
 init-pki complete; you may now create a CA or requests.
 Your newly created PKI dir is: /home/user/vpnsetup2/ca/pki
 ```
-The `pki` folder contains the following:
-
-```
-total 32
-drwx------ 4 user user 4096 Aug  5 11:19 ./
-drwx------ 3 user user 4096 Aug  5 11:19 ../
--rw------- 1 user user 4616 Aug  5 11:19 openssl-easyrsa.cnf
-drwx------ 2 user user 4096 Aug  5 11:19 private/
-drwx------ 2 user user 4096 Aug  5 11:19 reqs/
--rw------- 1 user user 4650 Aug  5 11:19 safessl-easyrsa.cnf
-```
 
 Complete the creation of the CA, providing a Common Name for the CA:
 
@@ -106,6 +95,7 @@ Create the identities for the server and each client.
 ./easyrsa build-server-full kwilsrv nopass
 ./easyrsa build-client-full client1 nopass
 ./easyrsa build-client-full client2 nopass
+...
 ```
 
 Create a folder for the server's config and data:
@@ -121,6 +111,7 @@ cp ca/pki/issued/kwilsrv.crt ./server
 Create the server's Diffie Hellman parameters and TLS key:
 
 ```
+# in vpnsetup/server
 openssl dhparam -out server/dh.pem 2048 # this will take a few minutes
 openvpn --genkey secret server/tls.auth
 ```
