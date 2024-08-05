@@ -10,6 +10,7 @@ Install `openvpn` and `easy-rsa` (v3) packages.
 For Debian-based distros:
 
 ```sh
+sudo apt update
 sudo apt install openvpn easy-rsa
 ```
 
