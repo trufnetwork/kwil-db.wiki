@@ -1,5 +1,5 @@
 WARNING: This is a work in progress. Is currently just notes for a more formal document. Use with care.
-Also not that this is uses the simplified setup procedure where the CA issues all client keys as described on https://community.openvpn.net/openvpn/wiki/EasyRSA3-OpenVPN-Howto#PKIprocedure:ProducingyourcompletePKIontheCAmachine. To instead have the clients issue certificate requests, use a [separate CA system](https://community.openvpn.net/openvpn/wiki/EasyRSA3-OpenVPN-Howto#PKIprocedure:usingaseparateCAsystem). 
+Also not that this is uses the simplified setup procedure where the CA issues all client keys as described on the [OpenVPN wiki](https://community.openvpn.net/openvpn/wiki/EasyRSA3-OpenVPN-Howto#PKIprocedure:ProducingyourcompletePKIontheCAmachine). To instead have the clients issue certificate requests, use a [separate CA system](https://community.openvpn.net/openvpn/wiki/EasyRSA3-OpenVPN-Howto#PKIprocedure:usingaseparateCAsystem). 
 
 ## Install packages
 
