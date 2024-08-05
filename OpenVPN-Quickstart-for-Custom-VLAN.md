@@ -160,7 +160,7 @@ persist-tun
 status openvpn-status.log
 ```
 
-Adjust the subnet definition in the above server config as needed.
+Adjust the subnet definition in the above server config as needed.  See [OpenVPN's sample server config](https://github.com/OpenVPN/openvpn/blob/master/sample/sample-config-files/server.conf) for details on each setting./
 
 For static IP assignment, create a file for each client in the `server/ccd` folder.  For example, to assign the IP address `10.9.0.2` to `client1`:
 
