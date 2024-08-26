@@ -1,33 +1,45 @@
-# Major Priorities
+Due to increased useage of the preview branch, we are redefining the v0.9 release scope to allow us to get preview features on a stable release. We are removing the SQL and Procedure pricing from the previous scope. The new scope is below.
 
-## SQL Pricing
-
-Continuing on the work done by Gavin, we need to add query pricing using logical query plans and database statistics. Currently, it seems that we have support for basic select queries, and still need to add support for aggregates, group bys, joins, and ordering. We also need a pricing plan for state changes from INSERT/UPDATE/DELETEs.
-
-## Procedure Pricing
-
-Currently, procedures simply generate PL/pgSQL to execute against Postgres. This means that users can execute arbitrary (and malicious) procedures that run for a very long time. Therefore, we should use Postgres extensions to allow the procedural language to run with an interpreter that can track the gas while it executes. It will also need to track the gas for any SQL queries used within the procedure.
+# Major Features
 
 ## Long-Running Migrations
 
-Kwil v0.8 included network migrations, which allowed for network operators to move their state from one Kwil version to the next. As Kwil networks become more mature, turning off and turning back on networks won't be a viable solution. We should support a mechanism for issuing long-running migrations, allowing networks to upgrade to newer (incompatible) network versions. I have already put together a more in-depth outline of how these mechanisms can work [here](<https://github.com/kwilteam/kwil-db/wiki/Long%E2%80%90Running-Network-Migrations>).
+v0.9 adds a feature for long-running network migrations, which allows networks to release breaking consensus changes with zero downtime. This allows a new network, based off of the old network, to run while the old network begins shutting down. It uses a [conflict resolution mechanism (see option b)](<https://github.com/kwilteam/kwil-db/wiki/Long%E2%80%90Running-Network-Migrations>) to merge state from the old network to the new network. This might present a security issue to some networks, and thus may not be suitable for some use cases.
 
-## Auto-Deployments
+## Peer Filtering
 
-We need Firebird to be ready for users to use with v0.9. We have already discussed the requirements for this [here](<https://docs.google.com/document/d/1OHfv8S0BIJHl0nF3eriNXtfo89ZovxLeOqY6caAwv7E>).
+v0.9 adds peer filtering, which gives node operators fine-grained control on who can sync as a peer without the need to set up a VPC. Nodes can be configured to only allow peers that are (any of the following):
+- network validators
+- a candidate for being a network validator that the node has voted in favor of.
+- on a preconfigured whitelist
+- manually added via `kwil-admin` while the node is running
 
-# Minor Priorities
+## Kwil Testing Framework
 
-Below is a list of priorities for this release that are smaller lifts.
+v0.9 adds a framework for testing Kuneiform schemas and precompiles. It allows users to write tests as JSON and run them using `kwil-cli`. Alternatively, users can run the tests in Go with custom functions that give more fine-grained control over the test cases.
 
-- Better logging (got dropped from last release)
-- VSCode Kuneiform extension
-- Testing framework for Kuneiform
-- CometBFT v1.0 upgrade
-- Guides (and potentially configurations) for private network deployment
-- Metrics for execution, such as block execution time, block size received from comet, etc.
-- Metrics on block creation / distribution for specific nodes
-- JSON RPC WebSocket server (+ maybe some events)
-- Fully remove REST
-- Including transaction IDs for logging that follows the transaction life cycles
-- Additional REST endpoints on the JSON-RPC service for monitoring
+## Hook Extensions
+
+v0.9 adds a new type of extension: hooks. Currently, there are two hooks:
+- Genesis Hooks: a function that is called exactly once in the lifetime of a network at the end of the genesis block.
+- End Block Hooks: a function that is called at the end of each block.
+
+While the use cases for these are wide-ranging, the primary use case is to allow for Kuneiform schemas to be included as part of a network's core functionality (e.g. to be written to by an oracle).
+
+# Minor Features and Developments
+
+- A Kuneiform language server Kuneiform extension
+- Metrics measuring network throughput for various transaction and block sizes
+- Bug fixes for decimal and uint256 encoding and marshalling/unmarshalling
+- Kuneiform bug fixes and improvements:
+	- added `parse_unix_timestamp` and `format_unix_timestamp` functions
+	- added a `notice` function for logging within a procedure
+	- added a `generate_dbid` function for generating dbids within a procedure
+	- added `@authenticator` contextual variable which says the authenticator type that was used
+	- added `@foreign_caller` contextual variable which says which schema called the current procedure (if any)
+	- added `@block_timestamp` which includes the timestamp provided by the CometBFT block proposer
+	- Changed Kuneiform operator precedence to more intuitively match other languages
+	- `blob` columns support `min_len` and `max_len` (TODO)
+	- `uint256` and `decimal` columns support `min` and `max` (TODO)
+	- Foreign key violations return position info (TODO)
+- [removed] REST endpoints
