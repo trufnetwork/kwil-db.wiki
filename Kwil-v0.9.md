@@ -39,7 +39,7 @@ While the use cases for these are wide-ranging, the primary use case is to allow
 	- added `@foreign_caller` contextual variable which says which schema called the current procedure (if any)
 	- added `@block_timestamp` which includes the timestamp provided by the CometBFT block proposer
 	- Changed Kuneiform operator precedence to more intuitively match other languages
-	- `blob` columns support `min_len` and `max_len` (TODO)
-	- `uint256` and `decimal` columns support `min` and `max` (TODO)
-	- Foreign key violations return position info (TODO)
+	- `blob` columns support `min_len` and `max_len`
+	- `uint256` and `decimal` columns support `min` and `max`
+	- Foreign key violations return position info
 - [removed] REST endpoints
