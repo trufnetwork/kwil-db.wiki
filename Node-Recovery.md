@@ -19,14 +19,6 @@ It is possible to **reset the application height to zero** while keeping CometBF
 
 To do this, you simply recreate the `postgres` database. Either drop/create like `psql -c 'DROP DATABASE IF EXISTS kwild;' -c 'CREATE DATABASE kwild OWNER kwild;'` or delete the docker volume that contains the `postgres` database cluster.
 
-Note that it is not possible to keep the application state intact while having reset or partially rolled back cometbft's data. In this case, an error such as the following will be received:
-
-```
-error on replay: app block height (824) is higher than core (823)
-```
-
-The CometBFT data may be ahead of the application, but not the reverse.
-
 
 ## Rollback CometBFT blocks and drop PostgreSQL database
 
@@ -77,6 +69,14 @@ Using the `rollback` command as documented requires setting the `--home` folder 
 $ cometbft rollback --hard --home ~/.kwil/abci
 Rolled back both state and block to height 823 and hash 5C9824172FF1717C32671420A02E76B41779687A7642F3A19D9B5A56ACF3278F
 ```
+
+Note that it is not possible to keep the application state intact while having reset or partially rolled back cometbft's data. In this case, an error such as the following will be received:
+
+```
+error on replay: app block height (824) is higher than core (823)
+```
+
+The CometBFT data may be ahead of the application, but not the reverse.
 
 ## Using `cometbft inspect`
 
