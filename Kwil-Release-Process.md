@@ -2,8 +2,6 @@
 
 This document describes an ideal development cycle for Kwil, good practices for shipping stable releases, and Go module tagging considerations.
 
-Disclaimer: This is based on what I have found to work well, and what I think would benefit Kwil. Large corporations typically have more rigid processes that are driven by project managers and director rather than engineer-led organizations like Kwil. This document is not meant to be all encompassing or applicable to all organizations.
-
 ## Development Cycle
 
 Loosely speaking, a development cycle begins and ends with major software releases, where establishing requirements and design precedes most new development.  There are also typically lagging activities following a major release, including deployments, additional documentation, and feedback gathering.  This document will focus on the final stages leading up to the release of a major new version i.e. the release process.
