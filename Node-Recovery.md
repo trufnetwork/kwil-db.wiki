@@ -17,10 +17,7 @@ Also, this is only applicable if the cause of corruption is not a bug in the cod
 
 It is possible to **reset the application height to zero** while keeping CometBFT's data unchanged, which will signal to CometBFT to "reapply" all of the blocks with the application.  This is different from "catch up" mode, in which all data is reset and resynchronized from network peers.
 
-To do this, you must do both of the following:
-
-1. Recreate the `postgres` database. Either drop/create like `psql -c 'DROP DATABASE IF EXISTS kwild;' -c 'CREATE DATABASE kwild OWNER kwild;'` or delete the docker volume that contains the `postgres` database cluster.
-2. Delete the ABCI application's metadata store: `rm -r ~/.kwild/abci/info`.  Do NOT delete `~/.kwild/abci/data`, which contains cometbft's databases with the blockchain transactions that are to be reapplied. When https://github.com/kwilteam/kwil-db/issues/606 is resolved, this step would not be needed.
+To do this, you simply recreate the `postgres` database. Either drop/create like `psql -c 'DROP DATABASE IF EXISTS kwild;' -c 'CREATE DATABASE kwild OWNER kwild;'` or delete the docker volume that contains the `postgres` database cluster.
 
 Note that it is not possible to keep the application state intact while having reset or partially rolled back cometbft's data. In this case, an error such as the following will be received:
 
@@ -69,7 +66,7 @@ If this were needed, it is likely that there is a bug that needs to be fixed fir
 To perform a rollback, we may use the `cometbft` command line application.  Install to `$GOPATH/bin` as follows:
 
 ```
-go install -v github.com/cometbft/cometbft/cmd/cometbft@v0.38.6
+go install -v github.com/cometbft/cometbft/cmd/cometbft@v0.38.12
 ```
 
 Assuming `$GOPATH/bin` is on your `PATH`, it may then be used from and folder the command line.
