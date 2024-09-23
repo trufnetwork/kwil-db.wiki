@@ -53,7 +53,9 @@ genesis_state = "/data/migration2/snapshot.sql.gz"
 
 We now use the `seeds` setting to connect instead of the `persistent_peers` to connect.  Edit your config and remove `persistent_peers` and add:
 
-`seeds = "03717d5317c76941f2b05738343fdddc3f932141@23.20.126.14:16656"`
+```toml
+seeds = "03717d5317c76941f2b05738343fdddc3f932141@23.20.126.14:16656"
+```
 
 For reference you are likely to see connections with the following nodes:
 - `643af2a0462cea175047c4b8a18817dd9429bb0b@23.20.126.14:26656`
