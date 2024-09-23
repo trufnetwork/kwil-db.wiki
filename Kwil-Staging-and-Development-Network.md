@@ -8,7 +8,7 @@ OK, just show me how to [connect as a peer node](#joining-as-a-sentry-node) or [
 
 ## Deployed Version
 
-[`v0.8.4`](https://github.com/kwilteam/kwil-db/releases/tag/v0.8.4)
+`v0.9.0-pre` @ [`bd49a7bd`](https://github.com/kwilteam/kwil-db/commit/bd49a7bdad243f454ba5fa430c29af51df58e8d8)
 
 ## Motivation
 
@@ -37,8 +37,15 @@ Currently there are two nodes listening on their public interfaces, allowing any
 - allow the nodes to face potential abuses that they are likely to experience in production, which includes low level DoS issues to more Kwil- or Tendermint-specific attacks
 
 To join the network, it is necessary to edit your `config.toml` and `genesis.json` files.
+You **MUST** also download the genesis state archive and point to it in your config.toml's `app.genesis_state` setting.
 
 ### `config.toml`
+
+#### `genesis_state`
+
+Download the genesis state from ..., put it in a secure location on your node's host machine, and specify the location:
+
+`genesis_state = "/data/migration2/snapshot.sql.gz"`
 
 #### `seeds`
 
@@ -78,20 +85,16 @@ Use _exactly_ this in your genesis.json:
 
 ```json
 {
-  "genesis_time": "2024-07-15T03:44:12.602687229Z",
-  "chain_id": "kwil-chain-13",
-  "initial_height": 1,
-  "app_hash": null,
-  "alloc": {
-    "307045762e0d74bd8e7196151b950df73d4feea4": 12345678900000000000000000000000,
-    "4ac6d06721e51ca5ded3470893aec1d9f48fc834": 98765432100,
-    "997ccd99f95ae68327609938b62201caad61227bb3c5e04e0bedf529d5e306c9": 1000000000000000000000000,
-    "dc18f4993e93b50486e3e54e27d91d57cee1da07": 12345678900000000000000000
-  },
+  "genesis_time": "2024-09-20T20:08:44.198555318Z",
+  "chain_id": "kwil-chain-18",
+  "initial_height": 0,
+  "app_hash": "hhJRal2WVBjva6Um/HNFR+wYJuF5QcKbTG5+PX+9aYw=",
+  "activations": null,
   "consensus_params": {
     "block": {
       "max_bytes": 6291456,
-      "max_gas": -1
+      "max_gas": -1,
+      "abci_max_bytes": false
     },
     "evidence": {
       "max_age_num_blocks": 100000,
@@ -107,7 +110,13 @@ Use _exactly_ this in your genesis.json:
       ],
       "join_expiry": 14400
     },
-    "without_nonces": false,
+    "votes": {
+      "vote_expiry": 14400,
+      "max_votes_per_tx": 100
+    },
+    "abci": {
+      "vote_extensions_enable_height": 0
+    },
     "without_gas_costs": false
   },
   "validators": [
