@@ -1,3 +1,6 @@
+**WARNING:** This page is presently out-of-date as the network was just migrated to different hosts.  I intend to migrate back.
+
+
 This page describes our production-like test environment, which is meant to be a staging area that closely resembles an actual production environment.  In particular, this means:
 
 - multiple geographically distributed nodes
