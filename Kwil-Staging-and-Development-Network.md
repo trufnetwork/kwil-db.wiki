@@ -11,7 +11,7 @@ OK, just show me how to [connect as a peer node](#joining-as-a-sentry-node) or [
 
 ## Deployed Version
 
-`v0.9.0-pre` @ [`bd49a7bd`](https://github.com/kwilteam/kwil-db/commit/bd49a7bdad243f454ba5fa430c29af51df58e8d8)
+`v0.9.1-pre`
 
 ## Motivation
 
@@ -92,8 +92,8 @@ Use _exactly_ this in your genesis.json:
 
 ```json
 {
-  "genesis_time": "2024-09-20T20:08:44.198555318Z",
-  "chain_id": "kwil-chain-18",
+  "genesis_time": "2024-10-04T07:08:44.198555318Z",
+  "chain_id": "kwil-chain-21",
   "initial_height": 0,
   "app_hash": "hhJRal2WVBjva6Um/HNFR+wYJuF5QcKbTG5+PX+9aYw=",
   "activations": null,
