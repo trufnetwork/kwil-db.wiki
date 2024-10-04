@@ -40,7 +40,7 @@ Currently there are two nodes listening on their public interfaces, allowing any
 - allow the nodes to face potential abuses that they are likely to experience in production, which includes low level DoS issues to more Kwil- or Tendermint-specific attacks
 
 To join the network, it is necessary to edit your `config.toml` and `genesis.json` files.
-You **MUST** also [download the genesis state archive](https://kwil-network-data.s3.amazonaws.com/snapshot.sql.gz) and point to it in your config.toml's `app.genesis_state` setting
+You **MUST** also either use statesync (`chain.p2p.statesync.enable = true`) PR [download the genesis state archive](https://kwil-network-data.s3.amazonaws.com/snapshot.sql.gz) and point to it in your config.toml's `app.genesis_state` setting
 
 ### `config.toml`
 
