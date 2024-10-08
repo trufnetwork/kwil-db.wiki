@@ -17,7 +17,11 @@ Also, this is only applicable if the cause of corruption is not a bug in the cod
 
 It is possible to **reset the application height to zero** while keeping CometBFT's data unchanged, which will signal to CometBFT to "reapply" all of the blocks with the application.  This is different from "catch up" mode, in which all data is reset and resynchronized from network peers.
 
-To do this, you simply recreate the `postgres` database. Either drop/create like `psql -c 'DROP DATABASE IF EXISTS kwild;' -c 'CREATE DATABASE kwild OWNER kwild;'` or delete the docker volume that contains the `postgres` database cluster.
+To do this, you:
+
+1. recreate the `postgres` database. Either drop/create like `psql -c 'DROP DATABASE IF EXISTS kwild;' -c 'CREATE DATABASE kwild OWNER kwild;'` or delete the docker volume that contains the `postgres` database cluster.
+2. delete the `signing` folder from the kwild "root directory". This is usually `~/.kwild/signing`.
+3. Optionally, delete `abci/last_commit_info.json` and `abci/data/cs.wal` to prevent some error logs on startup, but do NOT delete all of `abci`
 
 
 ## Rollback CometBFT blocks and drop PostgreSQL database
