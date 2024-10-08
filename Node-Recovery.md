@@ -57,8 +57,8 @@ If this were needed, it is likely that there is a bug that needs to be fixed fir
 2. rollback one or more blocks on the affected nodes
 3. reset the application state (PostgreSQL)
 4. delete the `signing` folder in the root directory
-4. deploy the new version of `kwild`
-5. have it reapply all the block data up to the point before the bug forked (and halted) the network.
+5. deploy the new version of `kwild`
+6. have it reapply all the block data up to the point before the bug forked (and halted) the network.
 
 To perform a rollback, we may use the `cometbft` command line application.  Install to `$GOPATH/bin` as follows:
 
