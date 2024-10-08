@@ -60,3 +60,10 @@ The appHeight is what is reported from the postgresql (app state) tables, while 
 
 When postgresql database is deleted/re-created empty, it will start appHeight at 0, then reapply all blocks fairly quickly to rebuild state from the blockchain data.
 
+### verify failed: old header has expired
+
+During statesync, you may see
+
+`"caller":"light/client.go:604","msg":"Can't verify","module":"statesync","module":"light","err":"verify from #21421 to #21422 failed: old header has expired at 2024-10-03 16:11:21.252976076 +0000 UTC (now: 2024-10-07 07:34:08.596417791 +0000 UTC m=+19.144896087)"`
+
+This is caused by a "trust period" that is too short.  Either pick new trusted RPC servers for the `chain.statsync.rpc_servers` setting, or increase `chain.statsync.trust_period` to something very large such as `"10000h"`.
