@@ -2,7 +2,7 @@ This page details commonly encountered errors and possible resolutions.
 
 ## duplicate node ID
 
-{"level":"info","ts":1728330119.1452067,"logger":"kwild.cometbft","caller":"p2p/switch.go:714","msg":"Ignoring inbound connection: error while adding peer","module":"p2p","err":"duplicate ID<01f2dd22472c7b8f539bf2bee472ef03d76d0aa2>","id":"01f2dd22472c7b8f539bf2bee472ef03d76d0aa2"}     
+`{"level":"info","ts":1728330119.1452067,"logger":"kwild.cometbft","caller":"p2p/switch.go:714","msg":"Ignoring inbound connection: error while adding peer","module":"p2p","err":"duplicate ID<02b2dd22472c7b8f539bf2bee472ef03d76d0aa2>","id":"02b2dd22472c7b8f539bf2bee472ef03d76d0aa2"}`    
 
 There are two node instances running with the same private key.
 
@@ -16,7 +16,7 @@ Possible bug.  The node made change to state that were different to what the val
 Check your kwil version.
 Stop, drop the postgres data, restart to being replaying blocks.
 
-## no new blocks
+## no new blocks being produced
 
 - check node's peers
 - check other nodes' block counts with RPC
@@ -48,8 +48,7 @@ Two possible causes:
 - You have two validators running with the same private key.
 - If this is halting the entire chain, the majority of validators committed to a block, then deployed a change
 
-
-### app block height highe than core
+### app block height higher than core
 
 `error during handshake: error on replay: app block height (22496) is higher than core (22495)`
 
