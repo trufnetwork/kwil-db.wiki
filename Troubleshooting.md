@@ -48,7 +48,7 @@ Edit config.toml with `chain.p2p.statesync.trust_period = 10000h`
 
 Two possible causes:
 - You have two validators running with the same private key.
-- If this is halting the entire chain, the majority of validators committed to a block, then deployed a change
+- If this is halting the entire chain, the majority of validators committed to a block, then deployed a change.  This will necessitate a block rollback and rebuild of state.  See https://github.com/kwilteam/kwil-db/wiki/Node-Recovery#drop-only-the-postgresql-database
 
 ### app block height higher than core
 
