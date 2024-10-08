@@ -16,6 +16,8 @@ Possible bug.  The node made change to state that were different to what the val
 Check your kwil version.
 Stop, drop the postgres data, restart to being replaying blocks.
 
+**DETAILS NEEDED -- SHOW LOG WITH "expected" MESSAGE**
+
 ## no new blocks being produced
 
 - check node's peers
