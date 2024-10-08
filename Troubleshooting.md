@@ -67,3 +67,12 @@ During statesync, you may see
 `"caller":"light/client.go:604","msg":"Can't verify","module":"statesync","module":"light","err":"verify from #21421 to #21422 failed: old header has expired at 2024-10-03 16:11:21.252976076 +0000 UTC (now: 2024-10-07 07:34:08.596417791 +0000 UTC m=+19.144896087)"`
 
 This is caused by a "trust period" that is too short.  Either pick new trusted RPC servers for the `chain.statsync.rpc_servers` setting, or increase `chain.statsync.trust_period` to something very large such as `"10000h"`.
+
+### conflicting vote from self as validator
+
+If you are a validator replaying blocks or having just performed a recovery procedure, you may see:
+
+`found conflicting vote from ourselves; did you unsafe_reset a validator`
+
+In most cases this may be ignored, and it should go away once the validator has reached the chain's best block height.
+
