@@ -78,3 +78,4 @@ If you are a validator replaying blocks or having just performed a recovery proc
 
 In most cases this may be ignored, and it should go away once the validator has reached the chain's best block height.
 
+It is common to see `commit is for a block we do not know about` accompanying this message, and it is also not a problem if the node gets to the latest block successfully.
