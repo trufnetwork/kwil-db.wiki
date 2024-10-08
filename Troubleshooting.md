@@ -79,3 +79,9 @@ If you are a validator replaying blocks or having just performed a recovery proc
 In most cases this may be ignored, and it should go away once the validator has reached the chain's best block height.
 
 It is common to see `commit is for a block we do not know about` accompanying this message, and it is also not a problem if the node gets to the latest block successfully.
+
+### height regression
+
+`"msg":"propose step; failed signing proposal","module":"consensus","height":22496,"round":0,"err":"height regression: height regression. Got 22496, last height 22497"`
+
+This usually indicates you did a rollback but did not delete the `signing` folder.
